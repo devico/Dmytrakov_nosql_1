@@ -1,732 +1,88 @@
 
 === Частина 4. Завдання 1. Explain до створення індексу ===
 {
-  explainVersion: '1',
-  queryPlanner: {
-    namespace: 'spotify.tracks',
-    parsedQuery: {
-      '$and': [
-        {
-          track_genre: {
-            '$eq': 'pop'
-          }
-        },
-        {
-          'audio_features.danceability': {
-            '$gte': 0.7
-          }
-        }
-      ]
-    },
-    indexFilterSet: false,
-    queryHash: '0E1A4507',
-    planCacheShapeHash: '0E1A4507',
-    planCacheKey: 'F6F4E2CB',
-    optimizationTimeMillis: 0,
-    maxIndexedOrSolutionsReached: false,
-    maxIndexedAndSolutionsReached: false,
-    maxScansToExplodeReached: false,
-    prunedSimilarIndexes: false,
-    winningPlan: {
-      isCached: false,
-      stage: 'SORT',
-      sortPattern: {
-        popularity: -1
-      },
-      memLimit: 33554432,
-      type: 'simple',
-      inputStage: {
-        stage: 'COLLSCAN',
-        filter: {
-          '$and': [
-            {
-              track_genre: {
-                '$eq': 'pop'
-              }
-            },
-            {
-              'audio_features.danceability': {
-                '$gte': 0.7
-              }
-            }
-          ]
-        },
-        direction: 'forward'
-      }
-    },
-    rejectedPlans: []
+  winningPlan: {
+    stage: 'SORT',
+    inputStage: {
+      stage: 'COLLSCAN'
+    }
   },
   executionStats: {
-    executionSuccess: true,
     nReturned: 354,
-    executionTimeMillis: 83,
+    executionTimeMillis: 81,
     totalKeysExamined: 0,
-    totalDocsExamined: 113999,
-    executionStages: {
-      isCached: false,
-      stage: 'SORT',
-      nReturned: 354,
-      executionTimeMillisEstimate: 79,
-      works: 114355,
-      advanced: 354,
-      needTime: 114000,
-      needYield: 0,
-      saveState: 5,
-      restoreState: 5,
-      isEOF: 1,
-      sortPattern: {
-        popularity: -1
-      },
-      memLimit: 33554432,
-      type: 'simple',
-      totalDataSizeSorted: 197854,
-      usedDisk: false,
-      spills: 0,
-      spilledDataStorageSize: 0,
-      inputStage: {
-        stage: 'COLLSCAN',
-        filter: {
-          '$and': [
-            {
-              track_genre: {
-                '$eq': 'pop'
-              }
-            },
-            {
-              'audio_features.danceability': {
-                '$gte': 0.7
-              }
-            }
-          ]
-        },
-        nReturned: 354,
-        executionTimeMillisEstimate: 79,
-        works: 114000,
-        advanced: 354,
-        needTime: 113645,
-        needYield: 0,
-        saveState: 5,
-        restoreState: 5,
-        isEOF: 1,
-        direction: 'forward',
-        docsExamined: 113999
-      }
-    }
-  },
-  queryShapeHash: 'CCE43FA6710B741BF44E0D4733A68107CDDD941B7F4B82CA32735EFCD995EE38',
-  command: {
-    find: 'tracks',
-    filter: {
-      track_genre: 'pop',
-      'audio_features.danceability': {
-        '$gte': 0.7
-      }
-    },
-    sort: {
-      popularity: -1
-    },
-    '$db': 'spotify'
-  },
-  serverInfo: {
-    host: 'ac-ggzxtrv-shard-00-01.plqelpr.mongodb.net',
-    port: 27017,
-    version: '8.0.23',
-    gitVersion: 'ccf0d81588377542f00eeecf1b1ffbc095b1eeff'
-  },
-  serverParameters: {
-    internalQueryFacetBufferSizeBytes: 104857600,
-    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
-    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
-    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
-    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
-    internalQueryProhibitBlockingMergeOnMongoS: 0,
-    internalQueryMaxAddToSetBytes: 104857600,
-    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
-    internalQueryFrameworkControl: 'trySbeRestricted',
-    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
-  },
-  ok: 1,
-  '$clusterTime': {
-    clusterTime: Timestamp({ t: 1778950590, i: 3 }),
-    signature: {
-      hash: Binary.createFromBase64('ZnY2CR4Y5aza03CDgp/frWOe/10=', 0),
-      keyId: Long('7600495180654837763')
-    }
-  },
-  operationTime: Timestamp({ t: 1778950590, i: 3 })
+    totalDocsExamined: 113999
+  }
 }
 
-=== Створення індексу для завдання 1 ===
+=== Створені індекси ===
 [
   {
-    v: 2,
+    name: '_id_',
     key: {
       _id: 1
-    },
-    name: '_id_'
+    }
   },
   {
-    v: 2,
+    name: 'idx_genre_danceability_popularity',
     key: {
       track_genre: 1,
       'audio_features.danceability': 1,
       popularity: -1
-    },
-    name: 'idx_genre_danceability_popularity'
+    }
   }
 ]
 
 === Частина 4. Завдання 1. Explain після створення індексу ===
 {
-  explainVersion: '1',
-  queryPlanner: {
-    namespace: 'spotify.tracks',
-    parsedQuery: {
-      '$and': [
-        {
-          track_genre: {
-            '$eq': 'pop'
-          }
-        },
-        {
-          'audio_features.danceability': {
-            '$gte': 0.7
-          }
-        }
-      ]
-    },
-    indexFilterSet: false,
-    queryHash: '0E1A4507',
-    planCacheShapeHash: '0E1A4507',
-    planCacheKey: 'D55B24A2',
-    optimizationTimeMillis: 0,
-    maxIndexedOrSolutionsReached: false,
-    maxIndexedAndSolutionsReached: false,
-    maxScansToExplodeReached: false,
-    prunedSimilarIndexes: false,
-    winningPlan: {
-      isCached: false,
-      stage: 'FETCH',
+  winningPlan: {
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'SORT',
       inputStage: {
-        stage: 'SORT',
-        sortPattern: {
-          popularity: -1
-        },
-        memLimit: 33554432,
-        type: 'default',
-        inputStage: {
-          stage: 'IXSCAN',
-          keyPattern: {
-            track_genre: 1,
-            'audio_features.danceability': 1,
-            popularity: -1
-          },
-          indexName: 'idx_genre_danceability_popularity',
-          isMultiKey: false,
-          multiKeyPaths: {
-            track_genre: [],
-            'audio_features.danceability': [],
-            popularity: []
-          },
-          isUnique: false,
-          isSparse: false,
-          isPartial: false,
-          indexVersion: 2,
-          direction: 'forward',
-          indexBounds: {
-            track_genre: [
-              '["pop", "pop"]'
-            ],
-            'audio_features.danceability': [
-              '[0.7, inf.0]'
-            ],
-            popularity: [
-              '[MaxKey, MinKey]'
-            ]
-          }
-        }
+        stage: 'IXSCAN',
+        indexName: 'idx_genre_danceability_popularity'
       }
-    },
-    rejectedPlans: []
+    }
   },
   executionStats: {
-    executionSuccess: true,
     nReturned: 354,
     executionTimeMillis: 2,
     totalKeysExamined: 354,
-    totalDocsExamined: 354,
-    executionStages: {
-      isCached: false,
-      stage: 'FETCH',
-      nReturned: 354,
-      executionTimeMillisEstimate: 1,
-      works: 710,
-      advanced: 354,
-      needTime: 355,
-      needYield: 0,
-      saveState: 0,
-      restoreState: 0,
-      isEOF: 1,
-      docsExamined: 354,
-      alreadyHasObj: 0,
-      inputStage: {
-        stage: 'SORT',
-        nReturned: 354,
-        executionTimeMillisEstimate: 1,
-        works: 710,
-        advanced: 354,
-        needTime: 355,
-        needYield: 0,
-        saveState: 0,
-        restoreState: 0,
-        isEOF: 1,
-        sortPattern: {
-          popularity: -1
-        },
-        memLimit: 33554432,
-        type: 'default',
-        totalDataSizeSorted: 27966,
-        usedDisk: false,
-        spills: 0,
-        spilledDataStorageSize: 0,
-        inputStage: {
-          stage: 'IXSCAN',
-          nReturned: 354,
-          executionTimeMillisEstimate: 1,
-          works: 355,
-          advanced: 354,
-          needTime: 0,
-          needYield: 0,
-          saveState: 0,
-          restoreState: 0,
-          isEOF: 1,
-          keyPattern: {
-            track_genre: 1,
-            'audio_features.danceability': 1,
-            popularity: -1
-          },
-          indexName: 'idx_genre_danceability_popularity',
-          isMultiKey: false,
-          multiKeyPaths: {
-            track_genre: [],
-            'audio_features.danceability': [],
-            popularity: []
-          },
-          isUnique: false,
-          isSparse: false,
-          isPartial: false,
-          indexVersion: 2,
-          direction: 'forward',
-          indexBounds: {
-            track_genre: [
-              '["pop", "pop"]'
-            ],
-            'audio_features.danceability': [
-              '[0.7, inf.0]'
-            ],
-            popularity: [
-              '[MaxKey, MinKey]'
-            ]
-          },
-          keysExamined: 354,
-          seeks: 1,
-          dupsTested: 0,
-          dupsDropped: 0
-        }
-      }
-    }
-  },
-  queryShapeHash: 'CCE43FA6710B741BF44E0D4733A68107CDDD941B7F4B82CA32735EFCD995EE38',
-  command: {
-    find: 'tracks',
-    filter: {
-      track_genre: 'pop',
-      'audio_features.danceability': {
-        '$gte': 0.7
-      }
-    },
-    sort: {
-      popularity: -1
-    },
-    '$db': 'spotify'
-  },
-  serverInfo: {
-    host: 'ac-ggzxtrv-shard-00-01.plqelpr.mongodb.net',
-    port: 27017,
-    version: '8.0.23',
-    gitVersion: 'ccf0d81588377542f00eeecf1b1ffbc095b1eeff'
-  },
-  serverParameters: {
-    internalQueryFacetBufferSizeBytes: 104857600,
-    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
-    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
-    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
-    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
-    internalQueryProhibitBlockingMergeOnMongoS: 0,
-    internalQueryMaxAddToSetBytes: 104857600,
-    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
-    internalQueryFrameworkControl: 'trySbeRestricted',
-    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
-  },
-  ok: 1,
-  '$clusterTime': {
-    clusterTime: Timestamp({ t: 1778950590, i: 10 }),
-    signature: {
-      hash: Binary.createFromBase64('ZnY2CR4Y5aza03CDgp/frWOe/10=', 0),
-      keyId: Long('7600495180654837763')
-    }
-  },
-  operationTime: Timestamp({ t: 1778950590, i: 10 })
+    totalDocsExamined: 354
+  }
 }
 
-=== Частина 4. Завдання 2. Індекс для музики для роботи ===
-
-=== Explain для запиту музики для роботи ===
+=== Частина 4. Завдання 2. Explain для запиту музики для роботи ===
 {
-  explainVersion: '1',
-  queryPlanner: {
-    namespace: 'spotify.tracks',
-    parsedQuery: {
-      '$and': [
-        {
-          explicit: {
-            '$eq': false
-          }
-        },
-        {
-          'audio_features.speechiness': {
-            '$lt': 0.1
-          }
-        },
-        {
-          'audio_features.instrumentalness': {
-            '$gt': 0.5
-          }
-        }
-      ]
-    },
-    indexFilterSet: false,
-    queryHash: '4F2944AB',
-    planCacheShapeHash: '4F2944AB',
-    planCacheKey: '8EB04DB9',
-    optimizationTimeMillis: 0,
-    maxIndexedOrSolutionsReached: false,
-    maxIndexedAndSolutionsReached: false,
-    maxScansToExplodeReached: false,
-    prunedSimilarIndexes: false,
-    winningPlan: {
-      isCached: false,
-      stage: 'FETCH',
-      inputStage: {
-        stage: 'IXSCAN',
-        keyPattern: {
-          'audio_features.instrumentalness': 1,
-          'audio_features.speechiness': 1,
-          explicit: 1
-        },
-        indexName: 'idx_work_music',
-        isMultiKey: false,
-        multiKeyPaths: {
-          'audio_features.instrumentalness': [],
-          'audio_features.speechiness': [],
-          explicit: []
-        },
-        isUnique: false,
-        isSparse: false,
-        isPartial: false,
-        indexVersion: 2,
-        direction: 'forward',
-        indexBounds: {
-          'audio_features.instrumentalness': [
-            '(0.5, inf.0]'
-          ],
-          'audio_features.speechiness': [
-            '[-inf.0, 0.1)'
-          ],
-          explicit: [
-            '[false, false]'
-          ]
-        }
-      }
-    },
-    rejectedPlans: []
+  winningPlan: {
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'IXSCAN',
+      indexName: 'idx_work_music'
+    }
   },
   executionStats: {
-    executionSuccess: true,
     nReturned: 16141,
-    executionTimeMillis: 37,
+    executionTimeMillis: 34,
     totalKeysExamined: 16844,
-    totalDocsExamined: 16141,
-    executionStages: {
-      isCached: false,
-      stage: 'FETCH',
-      nReturned: 16141,
-      executionTimeMillisEstimate: 34,
-      works: 16845,
-      advanced: 16141,
-      needTime: 703,
-      needYield: 0,
-      saveState: 2,
-      restoreState: 2,
-      isEOF: 1,
-      docsExamined: 16141,
-      alreadyHasObj: 0,
-      inputStage: {
-        stage: 'IXSCAN',
-        nReturned: 16141,
-        executionTimeMillisEstimate: 24,
-        works: 16845,
-        advanced: 16141,
-        needTime: 703,
-        needYield: 0,
-        saveState: 2,
-        restoreState: 2,
-        isEOF: 1,
-        keyPattern: {
-          'audio_features.instrumentalness': 1,
-          'audio_features.speechiness': 1,
-          explicit: 1
-        },
-        indexName: 'idx_work_music',
-        isMultiKey: false,
-        multiKeyPaths: {
-          'audio_features.instrumentalness': [],
-          'audio_features.speechiness': [],
-          explicit: []
-        },
-        isUnique: false,
-        isSparse: false,
-        isPartial: false,
-        indexVersion: 2,
-        direction: 'forward',
-        indexBounds: {
-          'audio_features.instrumentalness': [
-            '(0.5, inf.0]'
-          ],
-          'audio_features.speechiness': [
-            '[-inf.0, 0.1)'
-          ],
-          explicit: [
-            '[false, false]'
-          ]
-        },
-        keysExamined: 16844,
-        seeks: 704,
-        dupsTested: 0,
-        dupsDropped: 0
-      }
-    }
-  },
-  queryShapeHash: 'C046FE44116BB1787F181D49564A35A7FB7C9C535844F27699A3022AEA4D116A',
-  command: {
-    find: 'tracks',
-    filter: {
-      'audio_features.instrumentalness': {
-        '$gt': 0.5
-      },
-      'audio_features.speechiness': {
-        '$lt': 0.1
-      },
-      explicit: false
-    },
-    '$db': 'spotify'
-  },
-  serverInfo: {
-    host: 'ac-ggzxtrv-shard-00-01.plqelpr.mongodb.net',
-    port: 27017,
-    version: '8.0.23',
-    gitVersion: 'ccf0d81588377542f00eeecf1b1ffbc095b1eeff'
-  },
-  serverParameters: {
-    internalQueryFacetBufferSizeBytes: 104857600,
-    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
-    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
-    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
-    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
-    internalQueryProhibitBlockingMergeOnMongoS: 0,
-    internalQueryMaxAddToSetBytes: 104857600,
-    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
-    internalQueryFrameworkControl: 'trySbeRestricted',
-    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
-  },
-  ok: 1,
-  '$clusterTime': {
-    clusterTime: Timestamp({ t: 1778950591, i: 6 }),
-    signature: {
-      hash: Binary.createFromBase64('cypZZ+TVvL9O//ncS+ZMyFxr+zs=', 0),
-      keyId: Long('7600495180654837763')
-    }
-  },
-  operationTime: Timestamp({ t: 1778950591, i: 6 })
+    totalDocsExamined: 16141
+  }
 }
 
 === Частина 4. Завдання 3. Перевірка covered query ===
 {
-  explainVersion: '1',
-  queryPlanner: {
-    namespace: 'spotify.tracks',
-    parsedQuery: {
-      '$and': [
-        {
-          track_genre: {
-            '$eq': 'pop'
-          }
-        },
-        {
-          popularity: {
-            '$gte': 70
-          }
-        }
-      ]
-    },
-    indexFilterSet: false,
-    queryHash: '122B8EF1',
-    planCacheShapeHash: '122B8EF1',
-    planCacheKey: '7F397BE4',
-    optimizationTimeMillis: 0,
-    maxIndexedOrSolutionsReached: false,
-    maxIndexedAndSolutionsReached: false,
-    maxScansToExplodeReached: false,
-    prunedSimilarIndexes: false,
-    winningPlan: {
-      isCached: false,
-      stage: 'FETCH',
-      inputStage: {
-        stage: 'IXSCAN',
-        keyPattern: {
-          track_genre: 1,
-          'audio_features.danceability': 1,
-          popularity: -1
-        },
-        indexName: 'idx_genre_danceability_popularity',
-        isMultiKey: false,
-        multiKeyPaths: {
-          track_genre: [],
-          'audio_features.danceability': [],
-          popularity: []
-        },
-        isUnique: false,
-        isSparse: false,
-        isPartial: false,
-        indexVersion: 2,
-        direction: 'forward',
-        indexBounds: {
-          track_genre: [
-            '["pop", "pop"]'
-          ],
-          'audio_features.danceability': [
-            '[MinKey, MaxKey]'
-          ],
-          popularity: [
-            '[inf.0, 70]'
-          ]
-        }
-      }
-    },
-    rejectedPlans: []
+  winningPlan: {
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'IXSCAN',
+      indexName: 'idx_genre_danceability_popularity'
+    }
   },
   executionStats: {
-    executionSuccess: true,
     nReturned: 317,
     executionTimeMillis: 1,
     totalKeysExamined: 620,
-    totalDocsExamined: 317,
-    executionStages: {
-      isCached: false,
-      stage: 'FETCH',
-      nReturned: 317,
-      executionTimeMillisEstimate: 1,
-      works: 620,
-      advanced: 317,
-      needTime: 302,
-      needYield: 0,
-      saveState: 0,
-      restoreState: 0,
-      isEOF: 1,
-      docsExamined: 317,
-      alreadyHasObj: 0,
-      inputStage: {
-        stage: 'IXSCAN',
-        nReturned: 317,
-        executionTimeMillisEstimate: 1,
-        works: 620,
-        advanced: 317,
-        needTime: 302,
-        needYield: 0,
-        saveState: 0,
-        restoreState: 0,
-        isEOF: 1,
-        keyPattern: {
-          track_genre: 1,
-          'audio_features.danceability': 1,
-          popularity: -1
-        },
-        indexName: 'idx_genre_danceability_popularity',
-        isMultiKey: false,
-        multiKeyPaths: {
-          track_genre: [],
-          'audio_features.danceability': [],
-          popularity: []
-        },
-        isUnique: false,
-        isSparse: false,
-        isPartial: false,
-        indexVersion: 2,
-        direction: 'forward',
-        indexBounds: {
-          track_genre: [
-            '["pop", "pop"]'
-          ],
-          'audio_features.danceability': [
-            '[MinKey, MaxKey]'
-          ],
-          popularity: [
-            '[inf.0, 70]'
-          ]
-        },
-        keysExamined: 620,
-        seeks: 303,
-        dupsTested: 0,
-        dupsDropped: 0
-      }
-    }
-  },
-  queryShapeHash: '7CFD52ABC2F7FB64D78444D158B48467BD922BBE6621D2A55784E6D1616EE668',
-  command: {
-    find: 'tracks',
-    filter: {
-      track_genre: 'pop',
-      popularity: {
-        '$gte': 70
-      }
-    },
-    '$db': 'spotify'
-  },
-  serverInfo: {
-    host: 'ac-ggzxtrv-shard-00-01.plqelpr.mongodb.net',
-    port: 27017,
-    version: '8.0.23',
-    gitVersion: 'ccf0d81588377542f00eeecf1b1ffbc095b1eeff'
-  },
-  serverParameters: {
-    internalQueryFacetBufferSizeBytes: 104857600,
-    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
-    internalLookupStageIntermediateDocumentMaxSizeBytes: 16793600,
-    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
-    internalQueryMaxBlockingSortMemoryUsageBytes: 33554432,
-    internalQueryProhibitBlockingMergeOnMongoS: 0,
-    internalQueryMaxAddToSetBytes: 104857600,
-    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
-    internalQueryFrameworkControl: 'trySbeRestricted',
-    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
-  },
-  ok: 1,
-  '$clusterTime': {
-    clusterTime: Timestamp({ t: 1778950591, i: 6 }),
-    signature: {
-      hash: Binary.createFromBase64('cypZZ+TVvL9O//ncS+ZMyFxr+zs=', 0),
-      keyId: Long('7600495180654837763')
-    }
-  },
-  operationTime: Timestamp({ t: 1778950591, i: 6 })
+    totalDocsExamined: 317
+  }
 }

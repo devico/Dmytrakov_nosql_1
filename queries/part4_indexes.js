@@ -1,6 +1,38 @@
 use("spotify");
 
-print("\n=== Частина 4. Завдання 1. Explain до створення індексу ===");
+function getStageInfo(stage) {
+  if (!stage) {
+    return null;
+  }
+
+  const info = {
+    stage: stage.stage || null
+  };
+
+  if (stage.indexName) {
+    info.indexName = stage.indexName;
+  }
+
+  if (stage.inputStage) {
+    info.inputStage = getStageInfo(stage.inputStage);
+  }
+
+  return info;
+}
+
+function printExplainSummary(title, explainResult) {
+  print(`\n=== ${title} ===`);
+
+  printjson({
+    winningPlan: getStageInfo(explainResult.queryPlanner.winningPlan),
+    executionStats: {
+      nReturned: explainResult.executionStats.nReturned,
+      executionTimeMillis: explainResult.executionStats.executionTimeMillis,
+      totalKeysExamined: explainResult.executionStats.totalKeysExamined,
+      totalDocsExamined: explainResult.executionStats.totalDocsExamined
+    }
+  });
+}
 
 db.tracks.dropIndexes();
 
@@ -13,13 +45,14 @@ const sort1 = {
   popularity: -1
 };
 
-printjson(
-  db.tracks.find(query1)
-    .sort(sort1)
-    .explain("executionStats")
-);
+const explainBeforeIndex = db.tracks.find(query1)
+  .sort(sort1)
+  .explain("executionStats");
 
-print("\n=== Створення індексу для завдання 1 ===");
+printExplainSummary(
+  "Частина 4. Завдання 1. Explain до створення індексу",
+  explainBeforeIndex
+);
 
 db.tracks.createIndex(
   {
@@ -32,17 +65,22 @@ db.tracks.createIndex(
   }
 );
 
-printjson(db.tracks.getIndexes());
-
-print("\n=== Частина 4. Завдання 1. Explain після створення індексу ===");
-
+print("\n=== Створені індекси ===");
 printjson(
-  db.tracks.find(query1)
-    .sort(sort1)
-    .explain("executionStats")
+  db.tracks.getIndexes().map(index => ({
+    name: index.name,
+    key: index.key
+  }))
 );
 
-print("\n=== Частина 4. Завдання 2. Індекс для музики для роботи ===");
+const explainAfterIndex = db.tracks.find(query1)
+  .sort(sort1)
+  .explain("executionStats");
+
+printExplainSummary(
+  "Частина 4. Завдання 1. Explain після створення індексу",
+  explainAfterIndex
+);
 
 db.tracks.createIndex(
   {
@@ -61,21 +99,23 @@ const query2 = {
   explicit: false
 };
 
-print("\n=== Explain для запиту музики для роботи ===");
+const explainWorkMusic = db.tracks.find(query2)
+  .explain("executionStats");
 
-printjson(
-  db.tracks.find(query2)
-    .explain("executionStats")
+printExplainSummary(
+  "Частина 4. Завдання 2. Explain для запиту музики для роботи",
+  explainWorkMusic
 );
-
-print("\n=== Частина 4. Завдання 3. Перевірка covered query ===");
 
 const query3 = {
   track_genre: "pop",
   popularity: { $gte: 70 }
 };
 
-printjson(
-  db.tracks.find(query3)
-    .explain("executionStats")
+const explainCoveredQuery = db.tracks.find(query3)
+  .explain("executionStats");
+
+printExplainSummary(
+  "Частина 4. Завдання 3. Перевірка covered query",
+  explainCoveredQuery
 );

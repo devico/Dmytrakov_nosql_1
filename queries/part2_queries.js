@@ -20,8 +20,8 @@ printjson(
       "audio_features.energy": 1
     }
   )
-  .limit(10)
-  .toArray()
+    .limit(10)
+    .toArray()
 );
 
 print("\n=== Завдання 2. Виконавці, у яких усі треки популярні ===");
@@ -103,16 +103,21 @@ printjson(
         avg_tempo: { $round: ["$avg_tempo", 1] },
         outlier_threshold: { $round: ["$outlier_threshold", 1] },
         outlier_tracks: {
-          $filter: {
-            input: "$tracks",
-            as: "track",
-            cond: {
-              $gt: [
-                "$$track.audio_features.tempo",
-                "$outlier_threshold"
-              ]
-            }
-          }
+          $slice: [
+            {
+              $filter: {
+                input: "$tracks",
+                as: "track",
+                cond: {
+                  $gt: [
+                    "$$track.audio_features.tempo",
+                    "$outlier_threshold"
+                  ]
+                }
+              }
+            },
+            5
+          ]
         }
       }
     },
@@ -125,6 +130,9 @@ printjson(
       $sort: {
         genre: 1
       }
+    },
+    {
+      $limit: 20
     }
   ]).toArray()
 );
@@ -151,6 +159,6 @@ printjson(
       "audio_features.instrumentalness": 1
     }
   )
-  .limit(10)
-  .toArray()
+    .limit(10)
+    .toArray()
 );

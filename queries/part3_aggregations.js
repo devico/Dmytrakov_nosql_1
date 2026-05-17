@@ -145,6 +145,9 @@ printjson(
         avg_energy: -1,
         avg_valence: -1
       }
+    },
+    {
+      $limit: 1
     }
   ]).toArray()
 );
